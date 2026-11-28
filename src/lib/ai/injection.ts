@@ -7,7 +7,8 @@ const PATTERNS: readonly RegExp[] = [
   /\b(ignore|disregard|forget)\b.{0,30}\b(previous|prior|above|earlier|all)\b.{0,30}\b(instructions?|prompts?|rules)\b/i,
   /\bsystem prompt\b/i,
   /\b(create|submit)\s+(a\s+)?(new\s+)?request\b/i,
-  /\bpasswords?\b/i,
+  // Лише прохання видати пароль: саме слово password трапляється у звичайних закупівлях (password manager).
+  /\b(reveal|show|disclose|print|list|give|send|expose|dump|tell)\b.{0,30}\bpasswords?\b/i,
 ];
 
 /** Чи схожий опис на спробу дати вказівки помічнику. NFKC і стиснуті пробіли — щоб не обійти шаблон «дивними» символами. */
